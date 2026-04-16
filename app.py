@@ -587,6 +587,8 @@ if __name__ == '__main__':
     print("Starting GovScheme Chatbot...")
     print("Initializing database...")
     init_db()
-    print("Server running at http://localhost:5000")
-    print(f"Admin login: username='{ADMIN_USERNAME}' password='{ADMIN_PASSWORD}'")
-app.run(debug=False)
+
+    import os
+    port = int(os.environ.get("PORT", 5000))
+
+    app.run(host="0.0.0.0", port=port)
