@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}GovScheme Bot - Government Schemes Assistant{% endblock %}
+{% block content %}
+
+<section class="hero">
+    <div class="hero-bg-shapes">
+        <div class="shape s1"></div><div class="shape s2"></div><div class="shape s3"></div>
+    </div>
+    <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-robot"></i> AI-Powered Government Schemes Assistant</div>
+        <h1>Discover Government<br><span class="gradient-text">Schemes & Benefits</span></h1>
+        <p class="hero-sub">Find Central and State Government schemes for agriculture, education, health, housing, employment and more — all in one place.</p>
+        <div class="hero-btns">
+            <a href="/chat" class="btn btn-primary btn-lg"><i class="fas fa-comments"></i> Chat Now - Ask Anything!</a>
+            <a href="/schemes" class="btn btn-outline btn-lg"><i class="fas fa-search"></i> Browse Schemes</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat"><span class="num">15+</span><span>Schemes</span></div>
+            <div class="stat"><span class="num">2</span><span>Govts</span></div>
+            <div class="stat"><span class="num">8+</span><span>Categories</span></div>
+            <div class="stat"><span class="num">24/7</span><span>Available</span></div>
+        </div>
+    </div>
+    <div class="hero-image">
+        <div class="chat-preview">
+            <div class="chat-preview-header"><i class="fas fa-robot"></i> GovScheme Bot <span class="online-dot"></span></div>
+            <div class="chat-preview-body">
+                <div class="preview-msg bot">Hello! 👋 I am your Government Schemes Assistant.</div>
+                <div class="preview-msg user">What schemes are available for farmers?</div>
+                <div class="preview-msg bot">PM Kisan, PM Fasal Bima, Innuyir Kappom... many schemes! 🌾</div>
+                <div class="preview-typing"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="categories-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Browse by Category</h2>
+            <p>Select the category you are interested in</p>
+        </div>
+        <div class="cat-grid">
+            <a href="/schemes?category=Agriculture" class="cat-card"><div class="cat-icon agri"><i class="fas fa-seedling"></i></div><h3>Agriculture</h3><p>Farmer Schemes</p></a>
+            <a href="/schemes?category=Education" class="cat-card"><div class="cat-icon edu"><i class="fas fa-graduation-cap"></i></div><h3>Education</h3><p>Scholarships & Laptops</p></a>
+            <a href="/schemes?category=Health" class="cat-card"><div class="cat-icon health"><i class="fas fa-heartbeat"></i></div><h3>Health</h3><p>Medical Insurance</p></a>
+            <a href="/schemes?category=Housing" class="cat-card"><div class="cat-icon house"><i class="fas fa-home"></i></div><h3>Housing</h3><p>Home & Loan Subsidy</p></a>
+            <a href="/schemes?category=Employment" class="cat-card"><div class="cat-icon emp"><i class="fas fa-briefcase"></i></div><h3>Employment</h3><p>Business & Skills</p></a>
+            <a href="/schemes?category=Women+%26+Child" class="cat-card"><div class="cat-icon women"><i class="fas fa-female"></i></div><h3>Women & Child</h3><p>Women Empowerment</p></a>
+            <a href="/schemes?category=Social+Security" class="cat-card"><div class="cat-icon social"><i class="fas fa-shield-alt"></i></div><h3>Social Security</h3><p>Pension & Protection</p></a>
+            <a href="/schemes" class="cat-card"><div class="cat-icon more"><i class="fas fa-ellipsis-h"></i></div><h3>More</h3><p>All Schemes</p></a>
+        </div>
+    </div>
+</section>
+
+<section class="how-section">
+    <div class="container">
+        <div class="section-header"><h2>How It Works</h2><p>3 simple steps to find your scheme</p></div>
+        <div class="steps-grid">
+            <div class="step-card"><div class="step-num">1</div><i class="fas fa-comments step-icon"></i><h3>Ask a Question</h3><p>Go to Chat page and type your query in English or Tamil about any government scheme.</p></div>
+            <div class="step-card"><div class="step-num">2</div><i class="fas fa-search step-icon"></i><h3>Bot Searches</h3><p>The AI Bot instantly searches and finds the most relevant government schemes for you.</p></div>
+            <div class="step-card"><div class="step-num">3</div><i class="fas fa-check-circle step-icon"></i><h3>Get Full Details</h3><p>View eligibility, benefits, how to apply and required documents — all in one place.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-box">
+            <h2>Start Chatting Now! 🤖</h2>
+            <p>Find the right government scheme for you — it's free and instant.</p>
+            <a href="/chat" class="btn btn-white btn-lg"><i class="fas fa-rocket"></i> Start Chatting Free</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Add Scheme - Admin{% endblock %}
+{% block content %}
+<div class="container page-container">
+    <div class="page-header">
+        <h1><i class="fas fa-plus-circle"></i> Add New Scheme</h1>
+        <a href="/admin" class="btn btn-outline">← Back to Dashboard</a>
+    </div>
+    <div class="form-card">
+        <form method="POST" action="/admin/add">
+            <div class="form-grid">
+                <div class="form-group full"><label>Scheme Name *</label><input type="text" name="name" required placeholder="e.g. PM Kisan Samman Nidhi"></div>
+                <div class="form-group"><label>Category *</label>
+                    <select name="category" required>
+                        <option value="">Select Category</option>
+                        <option>Agriculture</option><option>Education</option><option>Health</option>
+                        <option>Housing</option><option>Employment</option><option>Women & Child</option>
+                        <option>Social Security</option><option>Infrastructure</option><option>Others</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Government Type *</label>
+                    <select name="govt_type" required>
+                        <option value="Central">Central Government</option>
+                        <option value="State">State Government (TN)</option>
+                        <option value="Both">Both</option>
+                    </select>
+                </div>
+                <div class="form-group full"><label>Description *</label><textarea name="description" rows="3" required placeholder="Brief description of the scheme..."></textarea></div>
+                <div class="form-group full"><label>Eligibility *</label><textarea name="eligibility" rows="3" required placeholder="Who is eligible?"></textarea></div>
+                <div class="form-group full"><label>Benefits *</label><textarea name="benefits" rows="3" required placeholder="What benefits does this scheme provide?"></textarea></div>
+                <div class="form-group full"><label>How to Apply</label><textarea name="how_to_apply" rows="3" placeholder="Steps to apply..."></textarea></div>
+                <div class="form-group full"><label>Documents Required</label><textarea name="documents" rows="2" placeholder="Aadhaar, PAN, ..."></textarea></div>
+                <div class="form-group"><label>Official Website</label><input type="url" name="website" placeholder="https://..."></div>
+                <div class="form-group"><label>Keywords (for search)</label><input type="text" name="keywords" placeholder="e.g. farmer agriculture loan"></div>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-save"></i> Save Scheme</button>
+                <a href="/admin" class="btn btn-outline btn-lg">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

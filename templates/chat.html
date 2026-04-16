@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Chat - GovScheme Bot{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">{% endblock %}
+
+{% block content %}
+<div class="chat-layout">
+    <aside class="chat-sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-robot"></i>
+            <div><h3>GovScheme Bot</h3><span class="status-dot"></span> Online</div>
+        </div>
+        <div class="sidebar-section">
+            <h4>Quick Questions</h4>
+            <div class="quick-btns">
+                <button class="quick-btn" onclick="sendQuick('What schemes are available for farmers?')">🌾 Agriculture Schemes</button>
+                <button class="quick-btn" onclick="sendQuick('BC scholarship education')">🎓 BC Scholarship</button>
+                <button class="quick-btn" onclick="sendQuick('SC scholarship education')">🎓 SC Scholarship</button>
+                <button class="quick-btn" onclick="sendQuick('MBC scholarship education')">🎓 MBC Scholarship</button>
+                <button class="quick-btn" onclick="sendQuick('Education scholarship schemes for students')">📚 All Education Schemes</button>
+                <button class="quick-btn" onclick="sendQuick('Schemes for women')">👩 Women Schemes</button>
+                <button class="quick-btn" onclick="sendQuick('Health insurance scheme')">🏥 Health Insurance</button>
+                <button class="quick-btn" onclick="sendQuick('Housing loan subsidy scheme')">🏠 Housing Scheme</button>
+                <button class="quick-btn" onclick="sendQuick('Business loan scheme')">💼 Business Loan</button>
+                <button class="quick-btn" onclick="sendQuick('Pension scheme for old age')">👴 Pension Scheme</button>
+            </div>
+        </div>
+        <div class="sidebar-section">
+            <h4>Browse by Type</h4>
+            <a href="/schemes?type=Central" class="sidebar-link"><i class="fas fa-flag"></i> Central Govt Schemes</a>
+            <a href="/schemes?type=State" class="sidebar-link"><i class="fas fa-map-marker-alt"></i> TN State Schemes</a>
+        </div>
+        <button class="clear-btn" onclick="clearChat()"><i class="fas fa-trash"></i> Clear Chat</button>
+    </aside>
+
+    <div class="chat-main">
+        <div class="chat-topbar">
+            <div class="bot-info">
+                <div class="bot-avatar"><i class="fas fa-robot"></i></div>
+                <div><strong>GovScheme Assistant</strong><span>Government Schemes Expert</span></div>
+            </div>
+            <div class="chat-actions">
+                <button onclick="window.location='/schemes'" title="Browse all schemes"><i class="fas fa-list"></i></button>
+            </div>
+        </div>
+
+        <div class="messages-container" id="messagesContainer">
+            <div class="message bot-message" id="welcomeMsg">
+                <div class="msg-avatar"><i class="fas fa-robot"></i></div>
+                <div class="msg-bubble">
+                    <p>Hello! 👋 I am <strong>GovScheme Bot</strong>. I help you find information about Central and State Government schemes.</p>
+                    <p style="margin-top:8px">Ask me about Education, Agriculture, Health, Housing, Employment schemes and more! 😊</p>
+                    <span class="msg-time">Just now</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <div class="input-wrapper">
+                <textarea id="userInput"
+                          placeholder="Type your question here... (e.g: What schemes are available for farmers?)"
+                          rows="1"
+                          onkeydown="handleKey(event)"></textarea>
+                <button id="sendBtn" onclick="sendMessage()" title="Send message">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <p class="input-hint"><i class="fas fa-info-circle"></i> Press Enter to send. Shift+Enter for new line.</p>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="schemeModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        <div id="modalContent"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}<script src="{{ url_for('static', filename='js/chat.js') }}"></script>{% endblock %}

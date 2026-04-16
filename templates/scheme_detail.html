@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ scheme.name }} - GovScheme Bot{% endblock %}
+{% block content %}
+<div class="container page-container">
+    <div class="breadcrumb">
+        <a href="/schemes">All Schemes</a> &rsaquo;
+        <a href="/schemes?category={{ scheme.category }}">{{ scheme.category }}</a> &rsaquo;
+        <span>{{ scheme.name }}</span>
+    </div>
+    <div class="detail-layout">
+        <div class="detail-main">
+            <div class="detail-header">
+                <div class="badges">
+                    <span class="badge badge-{{ 'central' if scheme.govt_type == 'Central' else 'state' }} badge-lg"><i class="fas fa-flag"></i> {{ scheme.govt_type }} Government</span>
+                    <span class="badge badge-cat badge-lg"><i class="fas fa-tag"></i> {{ scheme.category }}</span>
+                </div>
+                <h1>{{ scheme.name }}</h1>
+            </div>
+            <div class="detail-sections">
+                <div class="detail-section">
+                    <h2><i class="fas fa-info-circle"></i> About This Scheme</h2>
+                    <p>{{ scheme.description or 'Details not available.' }}</p>
+                </div>
+                <div class="detail-section">
+                    <h2><i class="fas fa-user-check"></i> Eligibility Criteria</h2>
+                    <p>{{ scheme.eligibility or 'Information not available.' }}</p>
+                </div>
+                <div class="detail-section highlight">
+                    <h2><i class="fas fa-gift"></i> Benefits</h2>
+                    <p>{{ scheme.benefits or 'Information not available.' }}</p>
+                </div>
+                <div class="detail-section">
+                    <h2><i class="fas fa-clipboard-list"></i> How to Apply</h2>
+                    <p>{{ scheme.how_to_apply or 'Information not available.' }}</p>
+                </div>
+                <div class="detail-section">
+                    <h2><i class="fas fa-file-alt"></i> Documents Required</h2>
+                    <p>{{ scheme.documents or 'Information not available.' }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="detail-sidebar">
+            <div class="sidebar-card">
+                <h3><i class="fas fa-link"></i> Official Website</h3>
+                {% if scheme.website %}
+                <a href="{{ scheme.website }}" target="_blank" class="btn btn-primary btn-block"><i class="fas fa-external-link-alt"></i> Visit Official Portal</a>
+                {% else %}<p>Website not available.</p>{% endif %}
+            </div>
+            <div class="sidebar-card">
+                <h3><i class="fas fa-robot"></i> Need More Help?</h3>
+                <p>Have more questions about this scheme? Ask our chatbot!</p>
+                <a href="/chat?q={{ scheme.name }}" class="btn btn-outline btn-block"><i class="fas fa-comments"></i> Chat with Bot</a>
+            </div>
+            <div class="sidebar-card">
+                <h3><i class="fas fa-share-alt"></i> Share</h3>
+                <div class="share-btns">
+                    <button onclick="copyLink()" class="btn btn-sm btn-outline"><i class="fas fa-copy"></i> Copy Link</button>
+                    <button onclick="shareWhatsApp('{{ scheme.name }}')" class="btn btn-sm" style="background:#25d366;color:#fff"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+function copyLink(){ navigator.clipboard.writeText(window.location.href); alert('Link copied!'); }
+function shareWhatsApp(name){ window.open(`https://wa.me/?text=${encodeURIComponent(name + ': ' + window.location.href)}`,'_blank'); }
+</script>
+{% endblock %}

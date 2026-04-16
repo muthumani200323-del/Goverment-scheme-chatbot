@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - GovScheme Bot{% endblock %}
+
+{% block content %}
+<div class="container page-container">
+    <div class="page-header">
+        <h1><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h1>
+        <div style="display:flex;gap:12px;align-items:center;">
+            <span style="color:#64748b;font-size:.9rem;">
+                <i class="fas fa-user-shield"></i> Logged in as <strong>{{ session.admin_user }}</strong>
+            </span>
+            <a href="/admin/add" class="btn btn-primary"><i class="fas fa-plus"></i> Add New Scheme</a>
+            <a href="/admin/logout" class="btn btn-outline" style="border-color:#dc2626;color:#dc2626;"
+               onclick="return confirm('Logout from admin panel?')">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid">
+        <div class="stat-card blue">
+            <i class="fas fa-list-alt"></i>
+            <div><h3>{{ total_schemes }}</h3><p>Total Schemes</p></div>
+        </div>
+        <div class="stat-card green">
+            <i class="fas fa-comments"></i>
+            <div><h3>{{ total_chats }}</h3><p>Chat Queries</p></div>
+        </div>
+    </div>
+
+    <!-- MOST VIEWED -->
+    <div class="admin-section">
+        <h2><i class="fas fa-fire"></i> Most Viewed Schemes</h2>
+        <table class="data-table">
+            <thead>
+                <tr><th>#</th><th>Scheme Name</th><th>Category</th><th>Govt</th><th>Views</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                {% for s in popular %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ s.name }}</td>
+                    <td><span class="badge badge-cat">{{ s.category }}</span></td>
+                    <td><span class="badge badge-{{ 'central' if s.govt_type == 'Central' else 'state' }}">{{ s.govt_type }}</span></td>
+                    <td><strong>{{ s.views }}</strong></td>
+                    <td style="display:flex;gap:6px;">
+                        <a href="/scheme/{{ s.id }}" class="btn btn-sm btn-outline">
+                            <i class="fas fa-eye"></i> View
+                        </a>
+                        <form method="POST" action="/admin/delete/{{ s.id }}"
+                              onsubmit="return confirm('Delete this scheme?')" style="display:inline;">
+                            <button type="submit" class="btn btn-sm" style="background:#fee2e2;color:#dc2626;border:1px solid #fecaca;">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- CHAT LOGS -->
+    <div class="admin-section">
+        <h2><i class="fas fa-history"></i> Recent Chat Logs</h2>
+        <table class="data-table">
+            <thead><tr><th>#</th><th>User Query</th><th>Results Found</th><th>Time</th></tr></thead>
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    <td>{{ log.id }}</td>
+                    <td>{{ log.user_query }}</td>
+                    <td>{{ log.results_count }}</td>
+                    <td>{{ log.created_at.strftime('%d/%m/%Y %H:%M') if log.created_at else '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}All Schemes - GovScheme Bot{% endblock %}
+{% block content %}
+<div class="container page-container">
+    <div class="page-header">
+        <h1><i class="fas fa-list-alt"></i> All Government Schemes</h1>
+        <p>Central & State Government Schemes</p>
+    </div>
+
+    <div class="filter-bar">
+        <div class="filter-group">
+            <label>Government Type:</label>
+            <div class="filter-btns">
+                <a href="/schemes?type=all&category={{ selected_cat }}" class="filter-btn {% if selected_type == 'all' %}active{% endif %}">All</a>
+                <a href="/schemes?type=Central&category={{ selected_cat }}" class="filter-btn {% if selected_type == 'Central' %}active{% endif %}"><i class="fas fa-flag"></i> Central</a>
+                <a href="/schemes?type=State&category={{ selected_cat }}" class="filter-btn {% if selected_type == 'State' %}active{% endif %}"><i class="fas fa-map-marker-alt"></i> TN State</a>
+            </div>
+        </div>
+        <div class="filter-group">
+            <label>Category:</label>
+            <div class="filter-btns">
+                <a href="/schemes?category=all&type={{ selected_type }}" class="filter-btn {% if selected_cat == 'all' %}active{% endif %}">All</a>
+                {% for cat in categories %}
+                <a href="/schemes?category={{ cat }}&type={{ selected_type }}" class="filter-btn {% if selected_cat == cat %}active{% endif %}">{{ cat }}</a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="results-info">
+        <span><strong>{{ schemes|length }}</strong> schemes found</span>
+        <a href="/chat" class="btn btn-primary btn-sm"><i class="fas fa-robot"></i> Chat with Bot</a>
+    </div>
+
+    {% if schemes %}
+    <div class="schemes-grid">
+        {% for scheme in schemes %}
+        <div class="scheme-card">
+            <div class="scheme-card-header">
+                <span class="badge badge-{{ 'central' if scheme.govt_type == 'Central' else 'state' }}">{{ scheme.govt_type }} Govt</span>
+                <span class="badge badge-cat">{{ scheme.category }}</span>
+            </div>
+            <h3 class="scheme-name">{{ scheme.name }}</h3>
+            <p class="scheme-desc">{{ scheme.description[:150] }}{% if scheme.description|length > 150 %}...{% endif %}</p>
+            <div class="scheme-benefits">
+                <i class="fas fa-gift"></i>
+                <span>{{ scheme.benefits[:100] if scheme.benefits else 'N/A' }}</span>
+            </div>
+            <a href="/scheme/{{ scheme.id }}" class="btn btn-primary btn-sm">View Full Details <i class="fas fa-arrow-right"></i></a>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-search fa-3x"></i>
+        <h3>No schemes found</h3>
+        <p>Try selecting a different category or government type.</p>
+        <a href="/schemes" class="btn btn-primary">Show All Schemes</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
